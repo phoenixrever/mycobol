@@ -107,6 +107,18 @@ java -version
 
 > Zowe profile 这个提示的意思是：IBM Z Open Editor 没有找到 Zowe Profile，因此无法连接 IBM z/OS 大型机。 不需要安装
 
+1. 在 WSL Ubuntu 安装依赖
+在 VS Code 的 WSL 终端执行：
+sudo apt update
+sudo apt install -y gnome-keyring libsecret-1-0 dbus-x11
+
+
+这几个包分别提供：
+- gnome-keyring：密钥环服务。
+- libsecret-1-0：Linux Secret Service 客户端库。
+- dbus-x11：提供 dbus-launch，用于启动 D-Bus 会话。
+这也符合 Zowe 关于 Linux 安全凭据存储的依赖说明
+
 
 ### 5.编译与运行
 在WSL 终端中，进入到cobol文件所在的目录，执行以下命令：

@@ -14,15 +14,15 @@
       *01 VAR-S   PIC S9(5).   * 带符号的5位数字，如 -12345
       *01 VAR-D   PIC 9(3)V99. * 数值，3位整数和2位小数，比如 123.45
       *===============================================
-       01 HEIGHT-CM           PIC 9(4)V99 VALUE 0.
-       01 WEIGHT-KG           PIC 9(4)V99 VALUE 0.
-       01 HEIGHT-M            PIC 9(2)V999 VALUE 0.
-       01 HEIGHT-SQUARE       PIC 9(4)V9999 VALUE 0.
-       01 BMI                 PIC 9(2)V99 VALUE 0.
-       01 BMI-RESULT          PIC X(20) VALUE SPACE.  
+       01 HEIGHT-CM      PIC 9(4)V99   VALUE 0.
+       01 WEIGHT-KG      PIC 9(4)V99   VALUE 0.
+       01 HEIGHT-M       PIC 9(2)V999  VALUE 0.
+       01 HEIGHT-SQUARE  PIC 9(4)V9999 VALUE 0.
+       01 BMI            PIC 9(2)V99   VALUE 0.
+       01 BMI-RESULT     PIC X(20)     VALUE SPACE.  
    
        PROCEDURE DIVISION.
-       PERFORM 0100-START-HERE.
+           PERFORM 0100-START-HERE.
        0100-START-HERE.
            DISPLAY "请输入身高（单位：厘米）：".
            ACCEPT HEIGHT-CM
@@ -38,17 +38,18 @@
       * - (HEIGHT-CM / 100))
 
            IF BMI < 18.5 THEN
-               MOVE "Underweight" TO BMI-RESULT
-           ELSE IF BMI < 24.9 THEN
-               MOVE "Normal weight" TO BMI-RESULT
-           ELSE IF BMI < 29.9 THEN
-               MOVE "Overweight" TO BMI-RESULT
+              MOVE "Underweight" TO BMI-RESULT
            ELSE
-               MOVE "Obesity" TO BMI-RESULT
-           END-IF.
+              IF BMI < 24.9 THEN
+                 MOVE "Normal weight" TO BMI-RESULT
+              ELSE
+                 IF BMI < 29.9 THEN
+                    MOVE "Overweight" TO BMI-RESULT
+                 ELSE
+                    MOVE "Obesity" TO BMI-RESULT
+                 END-IF.
            
            DISPLAY "Your BMI is: " BMI.
            DISPLAY "BMI Result: " BMI-RESULT.
            STOP RUN.
        END PROGRAM INPUT-OUT.
-       

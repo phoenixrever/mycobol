@@ -21,12 +21,13 @@
        FILE SECTION.
        FD CAR-SALES-FILE.
        01 SALES-DETAILS.
-          88 END-OF-SALES-FILE VALUE HIGH-VALUES.
-          02 SALES-PERSON-NAME.
-              05 LASTNAME PIC X(15).
-              05 FIRSTNAME PIC X(15).
-          02 NUMBER-OF-RECS
+          88 END-OF-SALES-FILE            VALUE HIGH-VALUES.
+       02 SALES-PERSON-NAME.
+          05 LASTNAME           PIC X(15).
+          05 FIRSTNAME          PIC X(15).
+       02 NUMBER-OF-RECS.
 
+       FD  CAR-SALES-REPORT.
        WORKING-STORAGE SECTION.
       
        PROCEDURE DIVISION.
